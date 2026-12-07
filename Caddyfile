@@ -1,0 +1,5 @@
+# Ganti :80 menjadi domain aslimu (misal api.domainkamu.com) saat deploy di VPS
+# agar Caddy otomatis mengaktifkan SSL/HTTPS (Let's Encrypt).
+:80 {
+    reverse_proxy api:8000
+}
