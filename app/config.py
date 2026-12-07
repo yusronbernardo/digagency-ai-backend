@@ -10,11 +10,16 @@ def _clean(val: str | None, default: str = "") -> str:
     return val.replace("\ufeff", "").strip().strip('"').strip("'")
 
 
+_default_db = (
+    "sqlite:////tmp/local_dev.db" if os.getenv("VERCEL") else "sqlite:///./local_dev.db"
+)
+
+
 class Settings:
     APP_NAME: str = "AI Business Automation & Data API"
     DATABASE_URL: str = _clean(
         os.getenv("DATABASE_URL"),
-        "sqlite:///./local_dev.db",
+        _default_db,
     )
     LLM_PROVIDER: str = _clean(os.getenv("LLM_PROVIDER"), "gemini").lower()
     GEMINI_API_KEY: str = _clean(os.getenv("GEMINI_API_KEY"))
