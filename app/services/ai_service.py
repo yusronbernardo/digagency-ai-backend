@@ -36,7 +36,7 @@ def run_ai_analysis(
     if provider == "gemini":
         client = genai.Client(api_key=settings.GEMINI_API_KEY)
         resp = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash",
             contents=prompt,
         )
         return (resp.text or "").strip(), "gemini"
